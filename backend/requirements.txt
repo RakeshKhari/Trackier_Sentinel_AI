@@ -1,5 +1,7 @@
 # Web/API
 fastapi>=0.115,<1
+# fastapi 0.165 breaks on opentelemetry-api 1.46 (get_logger TypeError on every request)
+opentelemetry-api<1.46
 uvicorn[standard]>=0.30
 python-multipart>=0.0.12
 # Data

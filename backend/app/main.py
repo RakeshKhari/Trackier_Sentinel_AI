@@ -1,6 +1,7 @@
 """Trackier Sentinel AI - FastAPI application entry point."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import uuid
 from contextlib import asynccontextmanager
@@ -39,7 +40,33 @@ async def lifespan(_: FastAPI):
             db.close()
     _startup_housekeeping()
     log.info("Trackier Sentinel AI started (ai_mode=%s)", settings.effective_ai_mode)
+    snitch_task = asyncio.create_task(_push_to_snitch_forever()) if settings.snitch_auto_push and settings.snitch_webhook_url else None
     yield
+    if snitch_task:
+        snitch_task.cancel()
+
+
+async def _push_to_snitch_forever() -> None:
+    """SNITCH_AUTO_PUSH=true: every few minutes, new findings of every tenant go to Snitch."""
+    from sqlalchemy import select
+
+    from app.integrations.snitch import push_to_snitch
+    from app.models.entities import Tenant
+
+    def push_all_tenants() -> None:
+        db = SessionLocal()
+        try:
+            for tid in db.scalars(select(Tenant.id)):
+                push_to_snitch(db, tid)
+        finally:
+            db.close()
+
+    while True:
+        try:
+            await asyncio.to_thread(push_all_tenants)
+        except Exception:  # noqa: BLE001 - a Snitch outage must never stop Sentinel
+            log.exception("snitch push loop failed")
+        await asyncio.sleep(get_settings().snitch_push_every_seconds)
 
 
 def _startup_housekeeping() -> None:

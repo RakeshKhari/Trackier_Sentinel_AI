@@ -67,6 +67,12 @@ class Settings(BaseSettings):
     trackier_max_clicks: int = 100_000
     trackier_max_conversions: int = 50_000
 
+    # Snitch (the voice agent that phones the account owner). Empty URL = never sends anything.
+    snitch_webhook_url: str = ""  # e.g. http://127.0.0.1:4600/webhooks/generic
+    snitch_auto_push: bool = False  # True = push new findings on a timer; False = only via POST /snitch/push
+    snitch_push_every_seconds: int = 300
+    snitch_min_severity: Literal["medium", "high", "critical"] = "high"
+
     @field_validator("secret_key", mode="before")
     @classmethod
     def _secret_not_empty(cls, v):

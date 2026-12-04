@@ -91,6 +91,7 @@ See `PROJECT_STATUS.md` for the latest recorded results.
 
 - [docs/setup_guide.md](docs/setup_guide.md) · [docs/architecture.md](docs/architecture.md) · [docs/api_documentation.md](docs/api_documentation.md)
 - [docs/demo_scenarios.md](docs/demo_scenarios.md) — 10 deterministic injected scenarios
+- [docs/snitch_integration.md](docs/snitch_integration.md) — send findings to Snitch, which phones the account owner
 - [docs/security.md](docs/security.md) · [docs/presentation.md](docs/presentation.md) — 4-minute demo script & pitch
 
 ## Repository layout

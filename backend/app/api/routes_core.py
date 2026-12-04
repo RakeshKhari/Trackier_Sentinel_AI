@@ -17,6 +17,7 @@ from app.schemas.requests import ChatRequest, LoginRequest, LoginResponse, Page,
 from app.services.audit import audit
 from app.services.claude_service import get_claude_service
 from app.services.dashboard import overview
+from app.integrations.snitch import push_to_snitch
 
 router = APIRouter()
 VERSION = "1.0.0"
@@ -57,6 +58,14 @@ def me(p: Principal = Depends(require_viewer), db: Session = Depends(get_db)) ->
 @router.get("/dashboard/overview", tags=["dashboard"], dependencies=[Depends(rate_limit("default"))])
 def dashboard_overview(p: Principal = Depends(require_viewer), db: Session = Depends(get_db)) -> dict:
     return overview(db, p.tenant_id)
+
+
+@router.post("/snitch/push", tags=["snitch"], dependencies=[Depends(rate_limit("default"))])
+def snitch_push(request: Request, only_new: bool = Query(True), p: Principal = Depends(require_analyst), db: Session = Depends(get_db)) -> dict:
+    """Sends current high/critical findings to Snitch, which phones the account owner."""
+    result = push_to_snitch(db, p.tenant_id, only_new=only_new)
+    audit(db, "snitch.push", p, resource=f"tenant:{p.tenant_id}", details=result, request=request)
+    return result
 
 
 @router.get("/data-source", tags=["system"])
