@@ -1,0 +1,11 @@
+campaign_id,name,advertiser_id,payout_model,default_revenue,default_payout,currency
+CMP001,FinSave Credit Card - US,ADV001,CPA,40.0000,30.0000,USD
+CMP002,FinSave Personal Loan - IN,ADV001,CPA,12.0000,8.5000,USD
+CMP003,ShopNest Spring Sale,ADV002,CPS,0.0000,6.0000,USD
+CMP004,ShopNest App Install,ADV002,CPA,3.5000,2.4000,USD
+CMP005,PlayArena Android,ADV003,CPA,2.8000,1.9000,USD
+CMP006,PlayArena iOS,ADV003,CPA,4.2000,3.0000,USD
+CMP007,TravelGo Hotels,ADV004,CPA,100.0000,70.0000,USD
+CMP008,TravelGo Flights,ADV004,CPA,25.0000,18.0000,USD
+CMP009,StreamMax Annual Plan,ADV005,CPA,60.0000,42.0000,USD
+CMP010,StreamMax Free Trial,ADV005,CPA,5.0000,3.2000,USD
